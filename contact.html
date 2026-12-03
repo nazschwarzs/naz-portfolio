@@ -3,9 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#060e18">
+    <meta name="theme-color" content="#0F2854">
     <meta name="description" content="Contact Anaz Shahrin for IT opportunities, technology collaborations, and part-time laptop maintenance enquiries">
     <title>Contact — Anaz Shahrin</title>
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            padding: 30px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, rgba(28, 77, 141, 0.3), rgba(15, 40, 84, 0.2));
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(73, 136, 196, 0.5);
+            box-shadow: 0 20px 40px rgba(73, 136, 196, 0.2);
+        }
+
+        .contact-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-light);
+        }
+
+        .contact-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .contact-card .button {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="ambient-glow"></div>
@@ -50,28 +102,50 @@
                 a project, feel free to get in touch.
             </p>
 
-            <div class="contact-methods">
-                <div class="method-card reveal" >
-                    
-                    <h3> <p>anazshahrin@gmail.com</p></h3>
-        
-                </div>
-            </div>
+            <div class="contact-grid">
+                <!-- Email Card -->
+                <article class="contact-card reveal">
+                    <div>
+                        <h3>Direct Email</h3>
+                        <p>anazshahrin@gmail.com</p>
+                    </div>
+                    <a class="button button-primary" href="mailto:anazshahrin@gmail.com?subject=Enquiry">
+                        Send Email <span>↗</span>
+                    </a>
+                </article>
 
-            <a class="button button-primary"
-                href="mailto:anazshahrin@gmail.com?subject=Enquiry">
-                Send Enquiry <span>↗</span>
-            </a>
+                <!-- Resume Download Card -->
+                <article class="contact-card reveal">
+                    <div>
+                        <h3>Curriculum Vitae</h3>
+                        <p>Download my professional resume and academic transcripts.</p>
+                    </div>
+                    <button class="button button-primary" download>
+                        <span>Download Resume</span> <span>↘</span>
+                    </button>
+                </article>
 
-            <div class="contact-links">
-                <a href="https://github.com/nazschwarzs"
-                    target="_blank" rel="noopener noreferrer">
-                    GitHub ↗
-                </a>
-                <a href="https://www.linkedin.com/in/anazshahrin"
-                    target="_blank" rel="noopener noreferrer">
-                    LinkedIn ↗
-                </a>
+                <!-- LinkedIn Card -->
+                <article class="contact-card reveal">
+                    <div>
+                        <h3>LinkedIn Profile</h3>
+                        <p>Connect with me professionally and view my experience.</p>
+                    </div>
+                    <a class="button button-ghost" href="https://www.linkedin.com/in/anazshahrin" target="_blank" rel="noopener noreferrer">
+                        Connect on LinkedIn <span>↗</span>
+                    </a>
+                </article>
+
+                <!-- GitHub Card -->
+                <article class="contact-card reveal">
+                    <div>
+                        <h3>GitHub Profile</h3>
+                        <p>Explore my repositories, code projects, and home labs.</p>
+                    </div>
+                    <a class="button button-ghost" href="https://github.com/nazschwarzs" target="_blank" rel="noopener noreferrer">
+                        Explore GitHub <span>↗</span>
+                    </a>
+                </article>
             </div>
         </section>
     </main>

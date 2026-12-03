@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#060e18">
+    <meta name="theme-color" content="#0F2854">
     <meta name="description"
         content="Laptop maintenance, system setup, hardware upgrades, and IT support services by Anaz Shahrin.">
     <title>Laptop Services — Anaz Shahrin</title>
@@ -149,9 +149,15 @@
         grid-template-columns: 34px minmax(0, 1fr);
         column-gap: 12px;
 
-        padding: 19px 0;
-
+        padding: 15px 10px;
+        border-radius: 10px;
         border-top: 1px solid rgba(148, 163, 184, 0.13);
+        transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .service-item:hover {
+        transform: translateX(4px);
+        background-color: rgba(56, 189, 248, 0.05);
     }
 
     /* Service number */
@@ -508,18 +514,22 @@
         </section>
 
         <section class="section-block">
-            <div class="content-panel reveal">
-                <p class="eyebrow">HAVE A LAPTOP ISSUE?</p>
-                <h2>Tell me what needs attention.</h2>
-                <p>
-                    Include your laptop model, a short description of the problem,
-                    and the service you need. I will review the details and discuss
-                    the next steps with you.
-                </p>
-                <a class="button button-primary"
-                    href="mailto:your.anazshahrin@gmail.com?subject=Laptop%20Service%20Enquiry">
-                    Enquire about a service <span>↗</span>
-                </a>
+            <div class="content-panel reveal" style="display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 30px;">
+                <div>
+                    <p class="eyebrow">HAVE A LAPTOP ISSUE?</p>
+                    <h2 style="margin-bottom: 12px;">Tell me what needs attention.</h2>
+                    <p style="margin: 0;">
+                        Include your laptop model, a short description of the problem,
+                        and the service you need. I will review the details and discuss
+                        the next steps with you.
+                    </p>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start; width: 100%;">
+                    <a class="button button-primary"
+                        href="mailto:anazshahrin@gmail.com?subject=Laptop%20Service%20Enquiry" style="width: 100%; justify-content: center;">
+                        Enquire about a service <span>↗</span>
+                    </a>
+                </div>
             </div>
         </section>
 

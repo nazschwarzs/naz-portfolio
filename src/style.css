@@ -2,18 +2,18 @@
 
 :root {
     font-family: 'Inter', sans-serif;
-    color: #E3F2FD;
-    background: #060e18;
+    color: #BDE8F5;
+    background: #0F2854;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
-    --bg: #060e18;
-    --surface: #0a192f;
-    --surface-light: #132f4c;
-    --muted: #90CAF9;
-    --primary: #2196F3;
-    --primary-deep: #0D47A1;
-    --accent-light: #E3F2FD;
-    --line: rgba(144, 202, 249, 0.15);
+    --bg: #0F2854;
+    --surface: #1C4D8D;
+    --surface-light: #4988C4;
+    --muted: #BDE8F5;
+    --primary: #4988C4;
+    --primary-deep: #0F2854;
+    --accent-light: #BDE8F5;
+    --line: rgba(73, 136, 196, 0.15);
     --radius: 16px;
     --max: 1180px;
 }
@@ -27,12 +27,20 @@ html {
     scroll-padding-top: 90px;
 }
 
+/* Page Entry Animation */
 body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--accent-light);
-    overflow-x: hidden;
-    position: relative;
+    animation: page-fade-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Background Animated Tech Grid & Glows */
@@ -145,7 +153,7 @@ button {
     height: 38px;
     border-radius: 10px;
     background: linear-gradient(135deg, var(--primary), var(--primary-deep));
-    color: #E3F2FD;
+    color: #BDE8F5;
     font-size: 1.1rem;
     font-family: 'Fira Code', monospace;
     box-shadow: 0 4px 20px rgba(33, 150, 243, 0.35);
@@ -287,11 +295,11 @@ h1 {
 }
 
 .gradient-text {
-    background: linear-gradient(135deg, #E3F2FD 20%, var(--primary) 70%, #90CAF9 100%);
+    background: linear-gradient(135deg, #BDE8F5 20%, var(--primary) 70%, #4988C4 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 2px 25px rgba(33, 150, 243, 0.3));
+    filter: drop-shadow(0 2px 25px rgba(73, 136, 196, 0.3));
 }
 
 .hero-lede {
@@ -697,18 +705,43 @@ h1 {
 }
 
 .project-card {
+    position: relative;
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: var(--radius);
+    padding: 2px;
+    background: linear-gradient(135deg, transparent 0%, var(--primary) 50%, transparent 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
 }
 
 .project-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(33, 150, 243, 0.45);
-    box-shadow: 0 20px 45px rgba(33, 150, 243, 0.18);
+    transform: translateY(-8px) rotateX(2deg) rotateY(2deg);
+    border-color: rgba(73, 136, 196, 0.6);
+    box-shadow: 0 25px 50px rgba(73, 136, 196, 0.25), 0 0 40px rgba(73, 136, 196, 0.1);
+}
+
+.project-card:hover::before {
+    opacity: 1;
 }
 
 .project-featured {
@@ -815,7 +848,7 @@ h1 {
 
 .dash-bars b:nth-child(2) {
     height: 80%;
-    background: #90CAF9;
+    background: #4988C4;
 }
 
 .dash-bars b:nth-child(3) {
@@ -825,7 +858,7 @@ h1 {
 
 .dash-bars b:nth-child(4) {
     height: 95%;
-    background: #E3F2FD;
+    background: #BDE8F5;
 }
 
 .campus-shapes {
@@ -841,7 +874,7 @@ h1 {
     width: 65px;
     height: 65px;
     border-radius: 16px;
-    color: #E3F2FD;
+    color: #BDE8F5;
     font-size: 1.6rem;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     border: 1px solid var(--line);
@@ -1068,13 +1101,31 @@ h1 {
     margin-top: 45px;
 }
 
+/* Journey Timeline Enhancements & Subtle Animations */
 .timeline-item {
-    display: grid;
-    grid-template-columns: 20px 110px 1fr;
-    gap: 24px;
-    padding: 30px 0;
-    border-bottom: 1px solid var(--line);
-    position: relative;
+    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+    border-radius: 12px;
+    padding: 24px 16px;
+    margin-bottom: 8px;
+}
+
+.timeline-item:hover {
+    transform: translateX(6px);
+    background: rgba(28, 77, 141, 0.12);
+    border-color: rgba(73, 136, 196, 0.3);
+}
+
+.timeline-dot {
+    animation: pulse-dot 3s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% {
+        box-shadow: 0 0 10px var(--primary);
+    }
+    50% {
+        box-shadow: 0 0 20px var(--primary), 0 0 35px rgba(73, 136, 196, 0.4);
+    }
 }
 
 .timeline-dot {
@@ -1099,8 +1150,11 @@ h1 {
 }
 
 .timeline-date {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
     color: var(--primary);
-    margin: 4px 0;
+    letter-spacing: 0.05em !important;
 }
 
 .timeline-item h2,
@@ -1225,87 +1279,176 @@ h1 {
     }
 }
 
-@media (max-width: 900px) {
-    .site-header {
-        padding-inline: 6%;
-    }
+/* Principles 4-column horizontal layout */
+.principles-horizontal {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 20px;
+}
 
-    .menu-toggle {
-        display: block;
-    }
-
-    .site-nav {
-        display: none;
-        position: absolute;
-        top: calc(100% + 1px);
-        left: 0;
-        right: 0;
-        padding: 20px 6% 28px;
-        background: rgba(6, 14, 24, 0.98);
-        border-bottom: 1px solid var(--line);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-    }
-
-    .site-nav.is-open {
-        display: flex;
-    }
-
-    .site-nav a {
-        padding: 14px 0;
-        border-bottom: 1px solid rgba(144, 202, 249, 0.06);
-    }
-
-    .site-nav .nav-cta {
-        text-align: center;
-        margin-top: 12px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        padding-top: 50px;
-        gap: 30px;
-    }
-
-    .hero-art {
-        min-height: 380px;
-        width: min(100%, 500px);
-        margin-inline: auto;
-    }
-
-    .intro-grid,
-    .page-title-grid,
-    .skills-layout {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
-
-    .project-featured {
-        grid-template-columns: 1fr;
-    }
-
-    .principles,
-    .project-grid,
-    .skills-grid,
-    .feature-links {
-        grid-template-columns: 1fr;
+@media (max-width: 1024px) {
+    .principles-horizontal {
+        grid-template-columns: repeat(2, 1fr) !important;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+@media (max-width: 600px) {
+    .principles-horizontal {
+        grid-template-columns: 1fr !important;
     }
+}
+.education-section {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 24px;
+    margin-top: 40px;
+    width: 100%;
+}
 
-    .reveal {
-        opacity: 1;
-        transform: none;
+.education-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    padding: 24px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, rgba(28, 77, 141, 0.25), rgba(15, 40, 84, 0.15));
+    backdrop-filter: blur(12px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.education-item:hover {
+    transform: translateY(-6px);
+    border-color: rgba(73, 136, 196, 0.5);
+    box-shadow: 0 15px 40px rgba(73, 136, 196, 0.15);
+}
+
+.education-logo {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: rgba(73, 136, 196, 0.08);
+    display: grid;
+    place-items: center;
+}
+
+.education-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 6px;
+}
+
+.education-details {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.education-details h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent-light);
+    min-height: 2.4em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.education-details p {
+    margin: 0 0 4px 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.education-details .muted {
+    color: var(--primary);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* GPA Badge */
+.gpa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(102, 187, 106, 0.15), rgba(73, 136, 196, 0.1));
+    border: 1px solid rgba(102, 187, 106, 0.3);
+}
+
+.gpa-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #66bb6a;
+}
+
+.gpa-label {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* SPM Grades Grid - Horizontal Row */
+.spm-grades-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+    width: 100%;
+}
+
+.spm-grade-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px;
+    border-radius: 6px;
+    background: rgba(73, 136, 196, 0.12);
+    border: 1px solid rgba(73, 136, 196, 0.25);
+    transition: all 0.3s ease;
+}
+
+.spm-grade-item:hover {
+    background: rgba(73, 136, 196, 0.2);
+    border-color: rgba(73, 136, 196, 0.4);
+    transform: translateY(-2px);
+}
+
+.spm-grade {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.spm-subject {
+    font-size: 0.6rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+@media (max-width: 900px) {
+    .education-section {
+        flex-direction: column !important;
     }
 }
